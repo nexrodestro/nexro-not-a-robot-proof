@@ -6,6 +6,11 @@ import { dirname } from "node:path";
 const line =
   "I've failed the robot test twice over whether a bus's corner counts.";
 
+const words = line.split(/\s+/).length;
+if (words > 25 || line.length < 1 || line.length > 250) {
+  throw new Error(`entry out of caps: ${words} words, ${line.length} chars`);
+}
+
 const out = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 mkdirSync(dirname(out), { recursive: true });
 // No trailing newline: the file is exactly the sentence, byte for byte.
